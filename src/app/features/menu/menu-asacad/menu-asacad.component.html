@@ -1,0 +1,262 @@
+<div class="space-y-6">
+  <!-- Header -->
+  <div class="bg-white rounded-xl shadow-lg p-6 border border-gray-100">
+    <div class="flex items-center justify-between">
+      <div>
+        <h1 class="text-3xl font-bold text-gray-900 mb-2">
+          ¡Bienvenido!, Diana Sánchez
+        </h1>
+        <p class="text-gray-600">
+          Gestiona tu horario académico y mantente organizado
+        </p>
+      </div>
+      <div class="hidden md:block">
+        <div class="text-right">
+          <p class="text-sm text-gray-500">Hoy es</p>
+          <p class="text-lg font-semibold text-gray-900">{{ currentDate }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <!-- Create Schedule Button -->
+    <div
+      class="bg-white rounded-xl shadow-lg p-6 border border-gray-100 hover:shadow-xl transition-shadow duration-300"
+    >
+      <button
+        class="w-full flex items-center justify-center space-x-3 py-4 rounded-lg text-white font-semibold transition-all duration-300 transform hover:scale-105"
+        style="background-color: #bfc621"
+      >
+        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+          <path
+            fill-rule="evenodd"
+            d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z"
+            clip-rule="evenodd"
+          ></path>
+        </svg>
+        <span>Crear Horario</span>
+      </button>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="bg-white rounded-xl shadow-lg p-6 border border-gray-100">
+      <div class="grid grid-cols-2 gap-4">
+        <div class="text-center">
+          <div
+            class="w-12 h-12 mx-auto mb-2 rounded-full flex items-center justify-center"
+            style="background-color: #bfc621"
+          >
+            <svg
+              class="w-6 h-6 text-white"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+            >
+              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <p class="text-2xl font-bold text-gray-900">8</p>
+          <p class="text-sm text-gray-600">Cursos Activos</p>
+        </div>
+        <div class="text-center">
+          <div
+            class="w-12 h-12 mx-auto mb-2 rounded-full flex items-center justify-center"
+            style="background-color: #bfc621"
+          >
+            <svg
+              class="w-6 h-6 text-white"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"
+                clip-rule="evenodd"
+              ></path>
+            </svg>
+          </div>
+          <p class="text-2xl font-bold text-gray-900">32</p>
+          <p class="text-sm text-gray-600">Horas Semanales</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Cards -->
+    <div class="space-y-4">
+      <a
+        routerLink="/main/carga-academica"
+        class="block bg-white rounded-xl shadow-lg p-4 border border-gray-100 hover:shadow-xl transition-shadow duration-300"
+      >
+        <div class="flex items-center">
+          <div
+            class="w-10 h-10 rounded-lg flex items-center justify-center"
+            style="background-color: #bfc621"
+          >
+            <svg
+              class="w-5 h-5 text-white"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z"
+                clip-rule="evenodd"
+              ></path>
+            </svg>
+          </div>
+          <div class="ml-3">
+            <h3 class="font-semibold text-gray-900">Carga Académica</h3>
+            <p class="text-sm text-gray-600">Ver horarios</p>
+          </div>
+        </div>
+      </a>
+
+      <!-- Scheduling Management -->
+      <a
+        routerLink="/main/scheduling"
+        class="block bg-white rounded-xl shadow-lg p-4 border border-gray-100 hover:shadow-xl transition-shadow duration-300"
+      >
+        <div class="flex items-center">
+          <div
+            class="w-10 h-10 rounded-lg flex items-center justify-center"
+            style="background-color: #bfc621"
+          >
+            <svg
+              class="w-5 h-5 text-white"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z"
+                clip-rule="evenodd"
+              ></path>
+            </svg>
+          </div>
+          <div class="ml-3">
+            <h3 class="font-semibold text-gray-900">Gestión de Horarios</h3>
+            <p class="text-sm text-gray-600">Políticas y configuración</p>
+          </div>
+        </div>
+      </a>
+
+      <a
+        routerLink="/main/notificaciones"
+        class="block bg-white rounded-xl shadow-lg p-4 border border-gray-100 hover:shadow-xl transition-shadow duration-300"
+      >
+        <div class="flex items-center">
+          <div
+            class="w-10 h-10 rounded-lg flex items-center justify-center"
+            style="background-color: #bfc621"
+          >
+            <svg
+              class="w-5 h-5 text-white"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+            >
+              <path
+                d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"
+              ></path>
+            </svg>
+          </div>
+          <div class="ml-3">
+            <h3 class="font-semibold text-gray-900">Notificaciones</h3>
+            <p class="text-sm text-gray-600">3 nuevas</p>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Calendar Section -->
+  <div class="bg-white rounded-xl shadow-lg border border-gray-100">
+    <div class="p-6 border-b border-gray-200">
+      <h2 class="text-xl font-semibold text-gray-900">Calendario Académico</h2>
+      <p class="text-gray-600">
+        Mantén un seguimiento de tus clases y eventos importantes
+      </p>
+    </div>
+    <div class="p-6">
+      <app-calendar></app-calendar>
+    </div>
+  </div>
+
+  <!-- Recent Activity -->
+  <div class="bg-white rounded-xl shadow-lg border border-gray-100">
+    <div class="p-6 border-b border-gray-200">
+      <h2 class="text-xl font-semibold text-gray-900">Actividad Reciente</h2>
+    </div>
+    <div class="p-6">
+      <div class="space-y-4">
+        <div class="flex items-center space-x-4">
+          <div
+            class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center"
+          >
+            <svg
+              class="w-5 h-5 text-blue-600"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+            >
+              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <div class="flex-1">
+            <p class="text-sm font-medium text-gray-900">
+              Nueva calificación publicada
+            </p>
+            <p class="text-sm text-gray-500">Matemáticas I - Hace 2 horas</p>
+          </div>
+        </div>
+
+        <div class="flex items-center space-x-4">
+          <div
+            class="w-10 h-10 rounded-full bg-yellow-100 flex items-center justify-center"
+          >
+            <svg
+              class="w-5 h-5 text-yellow-600"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"
+                clip-rule="evenodd"
+              ></path>
+            </svg>
+          </div>
+          <div class="flex-1">
+            <p class="text-sm font-medium text-gray-900">
+              Recordatorio de tarea
+            </p>
+            <p class="text-sm text-gray-500">Física I - Vence mañana</p>
+          </div>
+        </div>
+
+        <div class="flex items-center space-x-4">
+          <div
+            class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center"
+          >
+            <svg
+              class="w-5 h-5 text-green-600"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z"
+                clip-rule="evenodd"
+              ></path>
+            </svg>
+          </div>
+          <div class="flex-1">
+            <p class="text-sm font-medium text-gray-900">Horario actualizado</p>
+            <p class="text-sm text-gray-500">
+              Nuevos cambios en tu carga académica
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

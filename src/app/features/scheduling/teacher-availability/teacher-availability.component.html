@@ -1,0 +1,119 @@
+<div class="mx-auto max-w-6xl px-6 py-8">
+  <!-- Toast -->
+  <div *ngIf="showToast" class="fixed top-5 right-5 z-50">
+    <div class="rounded-md bg-emerald-600 px-4 py-2 text-white shadow-sm">{{ toastMessage }}</div>
+  </div>
+
+  <!-- Delete Popup -->
+  <div *ngIf="pendingDeleteId && popupStyle" [ngStyle]="popupStyle" class="confirm-popup z-50 w-56 rounded-md border border-slate-200 bg-white p-3 shadow-lg">
+    <div class="text-sm font-semibold text-slate-800">¿Eliminar?</div>
+    <div class="mt-1 text-sm text-slate-600">{{ pendingDeleteName }}</div>
+    <div class="mt-3 flex gap-2 justify-end">
+      <button (click)="performDelete()" class="rounded px-3 py-1 text-sm font-semibold text-white" style="background: #ef4444">Eliminar</button>
+      <button (click)="cancelRemove()" class="rounded px-3 py-1 text-sm font-semibold text-slate-700 border border-slate-200">Cancelar</button>
+    </div>
+  </div>
+
+  <button (click)="volver()" class="mb-4 inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-slate-900">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+    Volver
+  </button>
+
+  <h1 class="text-2xl font-bold text-slate-800 mb-6">Disponibilidad de Docentes</h1>
+
+  <!-- Create Form -->
+  <section class="mb-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <h2 class="text-base font-semibold mb-3">Agregar Disponibilidad</h2>
+    <div class="grid grid-cols-2 md:grid-cols-6 gap-4">
+      <div class="col-span-2">
+        <label class="block text-xs text-slate-500 mb-1">Docente</label>
+        <select [(ngModel)]="newAvailability.idTeacher" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+          <option [ngValue]="null">Seleccionar...</option>
+          <option *ngFor="let t of teachers" [ngValue]="t.idTeacher">{{ t.name }}</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs text-slate-500 mb-1">Día</label>
+        <select [(ngModel)]="newAvailability.idWeekDay" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+          <option *ngFor="let day of weekDays; let i = index" [ngValue]="i + 1">{{ day }}</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs text-slate-500 mb-1">Inicio</label>
+        <input type="time" [(ngModel)]="newAvailability.startTime" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+      </div>
+      <div>
+        <label class="block text-xs text-slate-500 mb-1">Fin</label>
+        <input type="time" [(ngModel)]="newAvailability.endTime" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+      </div>
+      <div class="flex items-end">
+        <button (click)="create()" class="rounded-lg px-4 py-2 text-sm font-semibold text-white" style="background: #bfc621">Agregar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- List -->
+  <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <h2 class="text-base font-semibold mb-3">Lista de Disponibilidades</h2>
+    <div class="overflow-x-auto">
+      <table class="w-full table-auto text-left">
+        <thead class="bg-slate-50">
+          <tr class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <th class="px-4 py-3">Docente</th>
+            <th class="px-4 py-3">Día</th>
+            <th class="px-4 py-3">Horario</th>
+            <th class="px-4 py-3">Estado</th>
+            <th class="px-4 py-3">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let a of availabilities" class="border-t border-slate-100 text-sm text-slate-700">
+            <td class="px-4 py-3">
+              <ng-container *ngIf="editingId !== a.idAvailability">{{ getTeacherName(a.idTeacher) }}</ng-container>
+              <ng-template #editTeacher>
+                <select [(ngModel)]="editingData.idTeacher" class="rounded border border-slate-300 px-2 py-1 text-sm">
+                  <option *ngFor="let t of teachers" [ngValue]="t.idTeacher">{{ t.name }}</option>
+                </select>
+              </ng-template>
+            </td>
+            <td class="px-4 py-3">
+              <ng-container *ngIf="editingId !== a.idAvailability">{{ getWeekDayName(a.idWeekDay) }}</ng-container>
+              <ng-template #editDay>
+                <select [(ngModel)]="editingData.idWeekDay" class="rounded border border-slate-300 px-2 py-1 text-sm">
+                  <option *ngFor="let day of weekDays; let i = index" [ngValue]="i + 1">{{ day }}</option>
+                </select>
+              </ng-template>
+            </td>
+            <td class="px-4 py-3">
+              <ng-container *ngIf="editingId !== a.idAvailability">{{ a.startTime.substring(0,5) }} - {{ a.endTime.substring(0,5) }}</ng-container>
+              <ng-template #editTime>
+                <div class="flex gap-2">
+                  <input type="time" [(ngModel)]="editingData.startTime" class="rounded border border-slate-300 px-2 py-1 text-sm" />
+                  <input type="time" [(ngModel)]="editingData.endTime" class="rounded border border-slate-300 px-2 py-1 text-sm" />
+                </div>
+              </ng-template>
+            </td>
+            <td class="px-4 py-3">
+              <span [class]="a.isAvailable ? 'text-green-600' : 'text-red-600'">{{ a.isAvailable ? 'Disponible' : 'No disponible' }}</span>
+            </td>
+            <td class="px-4 py-3">
+              <div class="flex items-center gap-2">
+                <ng-container *ngIf="editingId !== a.idAvailability">
+                  <button (click)="edit(a)" class="text-slate-600 hover:text-emerald-700"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536M9 11l6-6 3 3-6 6H9v-3z"/></svg></button>
+                  <button (click)="confirmRemove(a, $event)" class="text-slate-600 hover:text-red-600"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-1 12a2 2 0 01-2 2H8a2 2 0 01-2-2L5 7m5-4h4m-7 4v12"/></svg></button>
+                </ng-container>
+                <ng-template #editingActions>
+                  <button (click)="save()" class="text-green-600"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg></button>
+                  <button (click)="cancelEdit()" class="text-slate-600"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+                </ng-template>
+              </div>
+            </td>
+          </tr>
+          <tr *ngIf="availabilities.length === 0">
+            <td colspan="5" class="px-4 py-6 text-center text-slate-500">No hay disponibilidades</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
